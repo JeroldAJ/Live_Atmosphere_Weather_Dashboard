@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atmosphere &mdash; Weather Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Atmosphere Icon: Sun emerging from an atmospheric cloud ring -->
+<link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><defs><linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="%2338BDF8"/><stop offset="100%" stop-color="%231D4ED8"/></linearGradient><linearGradient id="sun" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="%23FBBF24"/><stop offset="100%" stop-color="%23F97316"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(%23grad)"/><circle cx="21" cy="11" r="5" fill="url(%23sun)"/><path d="M9 23a4.5 4.5 0 0 1-.2-9 6 6 0 0 1 11.4-1.5A4.5 4.5 0 0 1 24 18.5a4.5 4.5 0 0 1-4.5 4.5H9z" fill="white" opacity="0.95"/></svg>'>
+</head>
+<body>
+
+  <div class="app-shell">
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+        </svg>
+        <span>Weather Dashboard</span>
+      </div>
+      <button class="btn btn-icon" id="themeToggleBtn" aria-label="Toggle display theme">
+        <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+        </svg>
+      </button>
+    </header>
+
+    <div class="controls-row">
+      <div class="search-bar">
+        <input type="text" id="cityInput" placeholder="Search any city or drop a pin on the map..." autocomplete="off" spellcheck="false" />
+      </div>
+      <button class="btn btn-primary" id="searchBtn">Lookup</button>
+    </div>
+    
+    <div id="statusMessage" class="status-banner">Target location not found. Try an alternative query or click the map directly.</div>
+
+    <main class="dashboard-layout">
+      <!-- Left: Weather Summary Card -->
+      <section class="card">
+        <div class="hero-banner" id="heroBanner">
+          <div class="hero-overlay"></div>
+          <div class="hero-top">
+            <div class="source-badge" id="sourceBadge">Active Focus</div>
+            <div class="location-name" id="cityName">Locating...</div>
+            <div class="coordinates-label" id="coordsLabel">Lat: -- Lon: --</div>
+          </div>
+          <div class="hero-bottom">
+            <div>
+              <div class="temp-large" id="tempDisplay">--°</div>
+              <div class="condition-text" id="conditionDisplay">Awaiting position...</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="metrics-panel">
+          <div class="metric-card">
+            <div class="metric-label">Feels Like</div>
+            <div class="metric-value" id="valFeelsLike">--</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Humidity</div>
+            <div class="metric-value" id="valHumidity">--</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Wind Velocity</div>
+            <div class="metric-value" id="valWind">--</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Barometer</div>
+            <div class="metric-value" id="valPressure">--</div>
+          </div>
+        </div>
+
+        <div class="banner-footer">
+          <span>Click anywhere on map to inspect</span>
+          <span id="timestamp">--:--</span>
+        </div>
+      </section>
+
+      <!-- Right: Interactive Pin Map -->
+      <section class="card map-pane">
+        <div class="map-header">
+          <span>Geographical Sampling</span>
+          <span class="map-hint">Click or drag marker</span>
+        </div>
+        <div id="map"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
